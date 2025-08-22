@@ -1,0 +1,208 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use App\Models\BusinessSetting;
+use App\Models\ReceiptSetting;
+use App\Models\ThemeSetting;
+use App\Models\NotificationSetting;
+
+class BusinessSettingSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        // Create Business Settings
+        BusinessSetting::create([
+            'business_name' => 'Savory Bites Restaurant',
+            'business_description' => 'Premium dining experience with authentic local and international cuisine',
+            'business_email' => 'info@savorybites.co.ke',
+            'business_phone' => '+254700123456',
+            'business_address' => '123 Kimathi Street, Nairobi CBD, Kenya',
+            'tax_number' => 'A001234567P',
+            'registration_number' => 'CPR/2024/001234',
+            'currency' => 'KES',
+            'currency_symbol' => 'KSh',
+            'currency_position' => 'before',
+            'default_tax_rate' => 16.00,
+            'tax_inclusive' => false,
+            'low_stock_threshold' => 5,
+            'track_inventory' => true,
+            'allow_negative_stock' => false,
+            'stock_method' => 'fifo',
+            'receipt_header' => 'Thank you for dining with us!',
+            'receipt_footer' => 'Visit us again soon • Follow us @savorybites',
+            'print_receipt_auto' => true,
+            'email_receipt_auto' => false,
+            'timezone' => 'Africa/Nairobi',
+            'date_format' => 'd/m/Y',
+            'time_format' => 'H:i',
+            'enable_barcode_scanner' => true,
+            'enable_sound_effects' => true,
+            'auto_backup' => true,
+            'backup_frequency_days' => 7,
+            'require_password_change' => false,
+            'password_expiry_days' => 90,
+            'session_timeout_minutes' => 120,
+        ]);
+
+        // Create Receipt Settings
+        ReceiptSetting::create([
+            'template_name' => 'restaurant_receipt',
+            'paper_size' => '80mm',
+            'paper_width' => 80,
+            'font_family' => 'Arial',
+            'font_size' => 12,
+            'print_logo' => true,
+            'logo_position' => 'center',
+            'logo_width' => 200,
+            'logo_height' => 80,
+            'header_text' => 'Welcome to Savory Bites Restaurant',
+            'show_business_name' => true,
+            'show_business_address' => true,
+            'show_business_phone' => true,
+            'show_business_email' => true,
+            'show_tax_number' => true,
+            'custom_header' => null,
+            'show_order_number' => true,
+            'show_order_date' => true,
+            'show_cashier_name' => true,
+            'show_customer_info' => true,
+            'date_format' => 'd/m/Y H:i',
+            'show_product_sku' => false,
+            'show_product_description' => true,
+            'show_unit_price' => true,
+            'show_line_total' => true,
+            'show_tax_details' => true,
+            'product_name_length' => 25,
+            'show_subtotal' => true,
+            'show_discount' => true,
+            'show_tax_breakdown' => true,
+            'show_payment_method' => true,
+            'show_change_amount' => true,
+            'footer_text' => 'Thank you for your visit!',
+            'show_return_policy' => false,
+            'return_policy_text' => null,
+            'show_thank_you_message' => true,
+            'thank_you_message' => 'We hope you enjoyed your meal!',
+            'custom_footer' => 'Follow us on social media @savorybites',
+            'show_barcode' => false,
+            'barcode_type' => 'qr_code',
+            'barcode_position' => 'center',
+            'barcode_width' => 150,
+            'barcode_height' => 150,
+            'auto_print' => false,
+            'auto_cut_paper' => true,
+            'open_cash_drawer' => true,
+            'copies_to_print' => 1,
+            'print_duplicate_receipt' => false,
+            'margin_top' => 5,
+            'margin_bottom' => 5,
+            'margin_left' => 5,
+            'margin_right' => 5,
+            'line_spacing' => 1,
+        ]);
+
+        // Create Theme Settings
+        ThemeSetting::create([
+            'theme_name' => 'restaurant_theme',
+            'theme_mode' => 'light',
+            'primary_color' => '#d97706', // Orange for restaurant theme
+            'secondary_color' => '#92400e', // Dark orange
+            'success_color' => '#059669',
+            'warning_color' => '#d97706',
+            'danger_color' => '#dc2626',
+            'info_color' => '#0891b2',
+            'background_color' => '#fefbf3', // Warm background
+            'sidebar_color' => '#f9f7f4',
+            'navbar_color' => '#ffffff',
+            'card_background' => '#ffffff',
+            'text_color' => '#1f2937',
+            'text_muted_color' => '#6b7280',
+            'font_family' => 'Inter, system-ui, sans-serif',
+            'font_size' => 'medium',
+            'font_weight' => 'normal',
+            'sidebar_position' => 'left',
+            'sidebar_collapsed' => false,
+            'show_breadcrumbs' => true,
+            'show_page_header' => true,
+            'layout_type' => 'fluid',
+            'container_width' => 1200,
+            'border_radius' => '0.5rem',
+            'border_color' => '#e5e7eb',
+            'spacing' => 'normal',
+            'button_style' => 'rounded',
+            'button_size' => 'medium',
+            'table_striped' => true,
+            'table_hover' => true,
+            'table_border_color' => '#e5e7eb',
+            'enable_animations' => true,
+            'animation_speed' => 'normal',
+            'enable_transitions' => true,
+            'notification_position' => 'top-right',
+            'notification_duration' => 5000,
+            'custom_css' => null,
+            'custom_js' => null,
+        ]);
+
+        // Create Notification Settings
+        NotificationSetting::create([
+            'email_notifications_enabled' => true,
+            'notification_emails' => json_encode(['manager@savorybites.co.ke', 'admin@savorybites.co.ke']),
+            'low_stock_alerts' => true,
+            'low_stock_email' => true,
+            'low_stock_dashboard' => true,
+            'low_stock_threshold_override' => 5,
+            'daily_sales_report' => true,
+            'daily_report_time' => '20:00',
+            'weekly_sales_report' => true,
+            'weekly_report_day' => 'monday',
+            'monthly_sales_report' => true,
+            'monthly_report_day' => 1,
+            'new_order_notification' => false,
+            'order_refund_notification' => true,
+            'failed_payment_notification' => true,
+            'system_backup_alerts' => true,
+            'system_error_alerts' => true,
+            'security_alerts' => true,
+            'login_failure_alerts' => true,
+            'max_login_attempts' => 5,
+            'performance_alerts' => false,
+            'slow_query_threshold' => 1000,
+            'memory_usage_threshold' => 80,
+            'send_receipt_email' => false,
+            'send_receipt_sms' => false,
+            'receipt_email_template' => 'Thank you for dining with us! Your receipt is attached.',
+            'receipt_sms_template' => 'Thank you for dining at Savory Bites! Order total: {{amount}}',
+            'promotional_emails' => false,
+            'promotional_sms' => false,
+            'promotional_email_template' => null,
+            'promotional_sms_template' => null,
+            'email_channel' => true,
+            'sms_channel' => false,
+            'slack_channel' => false,
+            'webhook_channel' => false,
+            'slack_webhook_url' => null,
+            'webhook_url' => null,
+            'sms_provider' => 'africastalking',
+            'sms_config' => json_encode([
+                'username' => 'sandbox',
+                'api_key' => 'your-api-key-here',
+                'from' => 'SAVORY'
+            ]),
+            'notification_start_time' => '08:00',
+            'notification_end_time' => '22:00',
+            'notification_days' => json_encode(['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']),
+            'timezone' => 'Africa/Nairobi',
+            'max_emails_per_hour' => 20,
+            'max_sms_per_hour' => 10,
+            'batch_notifications' => true,
+            'batch_size' => 50,
+            'batch_delay_minutes' => 5,
+        ]);
+    }
+}
